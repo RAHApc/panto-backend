@@ -8,7 +8,7 @@ import { ConsumerService } from './consumer/consumer.service';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost/pantohealth'),
+    MongooseModule.forRoot('mongodb://127.0.0.1:27017/pantohealth'),
     RabbitmqModule,
     SignalModule],
   controllers: [AppController],

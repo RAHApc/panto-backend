@@ -16,6 +16,14 @@ export class Signal {
 
     @Prop({ required: true })
     dataVolume: number
+
+    @Prop({ required: true })
+    signals: {
+        x: number
+        y: number
+        speed: number
+        time: number
+    }[]
 }
 
 export const SignalSchema = SchemaFactory.createForClass(Signal)

@@ -13,12 +13,13 @@ export class RabbitmqService implements OnModuleInit, OnModuleDestroy {
     }
     async onModuleDestroy() {
         await this.closeConnection()
-    }
+    }   
 
     async connect() {
         try {
-            this.connection = await amqp.connect('amqp://localhost')
-            this.channel = await this.connection.createChannel()
+            const channelModel = await amqp.connect('amqp://localhost')
+            this.channel = await channelModel.createChannel()
+            this.connection = channelModel.connection
             console.log('Connected to RabbitMQ')
         } catch (error) {
             console.error('Failed to connect to RabbitMQ:', error)
@@ -35,7 +36,7 @@ export class RabbitmqService implements OnModuleInit, OnModuleDestroy {
             throw new Error('RabbitMQ channel is not available.')
         }
 
-        await this.channel.cunsume('x-ray-queue', (msg) => {
+        await this.channel.consume('x-ray-queue', (msg) => {
             if (msg !== null) {
                 onMessage(msg)
                 this.channel.ack(msg)
@@ -48,7 +49,7 @@ export class RabbitmqService implements OnModuleInit, OnModuleDestroy {
             await this.channel.close()
         }
         if (this.connection) {
-            await this.connection.close()
+            await this.connection.removeAllListeners()
         }
         console.log('RabbitMQ connection closed.')
     }

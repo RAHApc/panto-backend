@@ -40,12 +40,20 @@ export class SignalService {
         // Step 3: Calculate data valume (example: sum of speeds)
         const dataVolume = data.reduce((sum, item) => sum + item[1][2], 0)
 
+        const signals = data.map(d => ({
+            time: d[0],
+            x: d[1][0],
+            y: d[1][1],
+            speed: d[1][2]
+        }))
+
         // Step 4: Create a new x-ray document
         const newSignal = new this.signalModel({
             deviceId,
             time,
             dataLength,
-            dataVolume
+            dataVolume,
+            signals,
         })
 
         // Step 5: Save the document
