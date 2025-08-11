@@ -2,10 +2,32 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Signal, SignalDocument } from './schemas/signal.schema';
 import { Model } from 'mongoose';
+import { CreateSignalDto } from './dto/create-signal.dto';
 
 @Injectable()
 export class SignalService {
     constructor(@InjectModel(Signal.name) private signalModel: Model<SignalDocument>) { }
+
+    // findAll
+    async findAll(): Promise<Signal[]> {
+        return this.signalModel.find().exec()
+    }
+
+    // findOne
+    async findOne(id: string): Promise<Signal | null> {
+        return this.signalModel.findById(id).exec()
+    }
+
+    // create
+    async create(createSignalDto: CreateSignalDto): Promise<Signal> {
+        const newSignal = new this.signalModel(createSignalDto);
+        return newSignal.save();
+    }
+
+    //remove
+    async remove(id: string): Promise<any> {
+        return this.signalModel.findByIdAndDelete(id).exec()
+    }
 
     async processAndSaveSignal(xrayData: any): Promise<Signal> {
         // Step 1: Extract deviceId and timestamp
