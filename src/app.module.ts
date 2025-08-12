@@ -5,12 +5,14 @@ import { RabbitmqModule } from './rabbitmq/rabbitmq.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { SignalModule } from './signal/signal.module';
 import { ConsumerService } from './consumer/consumer.service';
+import { ProducerModule } from './producer/producer.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://127.0.0.1:27017/pantohealth'),
+    MongooseModule.forRoot(process.env.MONGODB_URI ||'mongodb://127.0.0.1:27017/pantohealth'),
     RabbitmqModule,
-    SignalModule],
+    SignalModule,
+    ProducerModule],
   controllers: [AppController],
   providers: [AppService, ConsumerService],
 })

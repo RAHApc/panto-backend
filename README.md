@@ -1,98 +1,95 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# PANTOhealth IoT Data Management System
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## نمای کلی پروژه
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+این پروژه یک نرم‌افزار Backend با استفاده از NestJS است که برای دریافت، پردازش، و مدیریت داده‌های سنسورهای اشعه ایکس از دستگاه‌های IoT طراحی شده است. این سیستم با RabbitMQ برای دریافت پیام‌های داده، و با MongoDB برای ذخیره اطلاعات پردازش‌شده کار می‌کند.
 
-## Description
+این پروژه شامل دو بخش اصلی است که در یک کدبیس ادغام شده‌اند:
+1.  **Consumer**: وظیفه دریافت پیام‌های داده از صف RabbitMQ، پردازش آن‌ها و ذخیره‌سازی در MongoDB را بر عهده دارد.
+2.  **Producer**: یک سرویس ساده که وظیفه شبیه‌سازی دستگاه IoT و ارسال داده‌های نمونه به صف RabbitMQ را دارد.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## ساختار پروژه
 
-## Project setup
+panto-iot-backend/
+├── src/
+│   ├── common/             # فایل‌های مشترک مثل DTOها و Exceptionها
+│   ├── consumer/           # Consumer RabbitMQ
+│   ├── producer/           # Producer RabbitMQ (شبیه‌ساز IoT)
+│   ├── rabbitmq/           # ماژول و سرویس‌های RabbitMQ
+│   ├── signal/             # ماژول برای مدیریت داده‌های سیگنال (CRUD و پردازش)
+│   ├── app.module.ts       # ماژول اصلی برنامه
+│   ├── main.ts             # نقطه شروع برنامه
+│   └── ...
+├── test/
+├── package.json
+├── tsconfig.json
+└── README.md
 
-```bash
-$ npm install
-```
 
-## Compile and run the project
+## راهنمای راه‌اندازی
 
-```bash
-# development
-$ npm run start
+### پیش‌نیازها
 
-# watch mode
-$ npm run start:dev
+* **Node.js** (نسخه ۱۸ یا بالاتر)
+* **npm** یا **yarn**
+* **RabbitMQ Server**
+* **MongoDB Server**
 
-# production mode
-$ npm run start:prod
-```
+برای راه‌اندازی آسان، استفاده از Docker توصیه می‌شود.
 
-## Run tests
+### راه‌اندازی با Docker Compose (توصیه شده)
 
-```bash
-# unit tests
-$ npm run test
+در صورت داشتن فایل `docker-compose.yml` در ریشه پروژه:
 
-# e2e tests
-$ npm run test:e2e
+1.  **شروع سرویس‌ها:**
+    با اجرای دستور زیر، سرویس‌های RabbitMQ و MongoDB در پس‌زمینه اجرا می‌شوند.
+    ```bash
+    docker-compose up -d
+    ```
 
-# test coverage
-$ npm run test:cov
-```
+2.  **نصب وابستگی‌ها و اجرای پروژه:**
+    ```bash
+    npm install
+    npm run start:dev
+    ```
 
-## Deployment
+### راه‌اندازی دستی
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+1.  **اجرای سرویس‌های خارجی:**
+    مطمئن شوید که سرویس‌های RabbitMQ و MongoDB در حال اجرا هستند.
+    * **RabbitMQ**: به صورت پیش‌فرض در `amqp://localhost` اجرا می‌شود.
+    * **MongoDB**: به صورت پیش‌فرض در `mongodb://localhost:27017` اجرا می‌شود.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+2.  **نصب وابستگی‌ها:**
+    ```bash
+    npm install
+    ```
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+3.  **اجرای برنامه:**
+    ```bash
+    npm run start:dev
+    ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+با اجرای موفقیت‌آمیز برنامه، سرویس Producer یک پیام نمونه به RabbitMQ ارسال می‌کند، و سپس سرویس Consumer آن را دریافت، پردازش و در MongoDB ذخیره می‌کند.
 
-## Resources
+## مستندات API
 
-Check out a few resources that may come in handy when working with NestJS:
+پس از اجرای Backend، می‌توانید مستندات API را از طریق Swagger در آدرس زیر مشاهده و با آن تعامل کنید:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+[http://localhost:3000/api](http://localhost:3000/api)
 
-## Support
+### عملیات CRUD برای Signals
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| متد | آدرس | توضیحات |
+| :--- | :--- | :--- |
+| `GET` | `/signals` | دریافت تمام سیگنال‌های ذخیره شده. |
+| `GET` | `/signals/:id` | دریافت یک سیگنال خاص بر اساس ID. |
+| `POST` | `/signals` | ایجاد یک سیگنال جدید. |
+| `DELETE` | `/signals/:id` | حذف یک سیگنال بر اساس ID. |
 
-## Stay in touch
+## فرضیات
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+* **فُرمت داده**: فرض بر این است که فرمت داده‌های دریافتی از RabbitMQ با ساختار داده‌های نمونه ارائه شده مطابقت دارد.
+* **اتصالات پیش‌فرض**: آدرس‌های اتصال RabbitMQ و MongoDB به صورت پیش‌فرض (`localhost`) تنظیم شده‌اند. در محیط‌های Production، این مقادیر باید از طریق متغیرهای محیطی مدیریت شوند.
+* **مدیریت خطا**: خطاهای اصلی مانند قطع اتصال به پایگاه داده و داده‌های نامعتبر مدیریت شده‌اند.
+* **Producer**: سرویس Producer فقط در زمان شروع برنامه یک پیام را ارسال می‌کند. می‌توان آن را برای ارسال دوره‌ای پیام‌ها نیز پیکربندی کرد.

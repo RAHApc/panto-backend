@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import * as amqp from 'amqplib';
-import { RabbitmqService } from 'src/rabbitmq/rabbitmq.service';
-import { SignalService } from 'src/signal/signal.service';
+import { RabbitmqService } from '../rabbitmq/rabbitmq.service';
+import { SignalService } from '../signal/signal.service';
 
 
 @Injectable()
