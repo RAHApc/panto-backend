@@ -8,24 +8,6 @@
 1.  **Consumer**: وظیفه دریافت پیام‌های داده از صف RabbitMQ، پردازش آن‌ها و ذخیره‌سازی در MongoDB را بر عهده دارد.
 2.  **Producer**: یک سرویس ساده که وظیفه شبیه‌سازی دستگاه IoT و ارسال داده‌های نمونه به صف RabbitMQ را دارد.
 
-## ساختار پروژه
-
-panto-iot-backend/
-├── src/
-│   ├── common/             # فایل‌های مشترک مثل DTOها و Exceptionها
-│   ├── consumer/           # Consumer RabbitMQ
-│   ├── producer/           # Producer RabbitMQ (شبیه‌ساز IoT)
-│   ├── rabbitmq/           # ماژول و سرویس‌های RabbitMQ
-│   ├── signal/             # ماژول برای مدیریت داده‌های سیگنال (CRUD و پردازش)
-│   ├── app.module.ts       # ماژول اصلی برنامه
-│   ├── main.ts             # نقطه شروع برنامه
-│   └── ...
-├── test/
-├── package.json
-├── tsconfig.json
-└── README.md
-
-
 ## راهنمای راه‌اندازی
 
 ### پیش‌نیازها
