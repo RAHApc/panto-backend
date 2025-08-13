@@ -11,13 +11,15 @@ export class RabbitmqService implements OnModuleInit, OnModuleDestroy {
         await this.connect()
         await this.assertQueues()
     }
+
+    
     async onModuleDestroy() {
         await this.closeConnection()
     }   
 
     async connect() {
         try {
-            const channelModel = await amqp.connect('amqp://localhost')
+            const channelModel = await amqp.connect('amqp://127.0.0.1')
             this.channel = await channelModel.createChannel()
             this.connection = channelModel.connection
             console.log('Connected to RabbitMQ')

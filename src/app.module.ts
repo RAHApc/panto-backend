@@ -9,7 +9,7 @@ import { ProducerModule } from './producer/producer.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(process.env.MONGODB_URI ||'mongodb://127.0.0.1:27017/pantohealth'),
+    MongooseModule.forRoot('mongodb://127.0.0.1:27017/pantohealth'),
     RabbitmqModule,
     SignalModule,
     ProducerModule],
