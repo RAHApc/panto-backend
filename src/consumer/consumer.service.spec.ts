@@ -3,6 +3,7 @@ import { ConsumerService } from './consumer.service';
 import { RabbitmqService } from '../rabbitmq/rabbitmq.service';
 import { SignalService } from '../signal/signal.service';
 import * as amqp from 'amqplib';
+import { DataProcessingException } from '../common/exceptions/data-processing.exception';
 
 describe('ConsumerService', () => {
   let service: ConsumerService;
@@ -68,20 +69,29 @@ describe('ConsumerService', () => {
       expect(handleMessageSpy).toHaveBeenCalled();
     });
 
-    it('should log an error if parsing fails', async () => {
-      const mockMessage = {
-        content: Buffer.from('invalid json'),
-      } as amqp.ConsumeMessage;
-      
-      const consoleErrorSpy = jest.spyOn(console, 'error');
-      
-      await (service as any).handleMessage(mockMessage);
-      
-      expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'Error processing message:',
-        expect.any(SyntaxError)
-      );
-      expect(signalService.processAndSaveSignal).not.toHaveBeenCalled();
+    describe('Error Handling', () => {
+      let signalprocessingSpy: jest.SpyInstance
+      beforeEach(() => {
+        signalprocessingSpy = jest.spyOn(signalService, 'processAndSaveSignal')
+        signalprocessingSpy.mockClear()
+      })
+      it('should log an error if parsing fails', async () => {
+        const mockMessage = {
+          content: Buffer.from('invalid json'),
+        } as amqp.ConsumeMessage;
+        
+        expect.assertions(3)
+        
+        try {
+          await (service as any).handleMessage(mockMessage);
+        }
+        catch(error) {
+          expect(error).toBeInstanceOf(DataProcessingException)
+          const messageAssertion = (error.message as string).startsWith('Error processing message:')
+          expect(messageAssertion).toBe(true);
+          expect(signalprocessingSpy).not.toHaveBeenCalled();
+        }
+      });
     });
   });
 });
